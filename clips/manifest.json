@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "start": 408.51,
+    "end": 477.13,
+    "title": "La tache au Japon",
+    "hook": "",
+    "duration": 68.6,
+    "mode": "track",
+    "face_coverage": 0.5,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 1164.12,
+    "end": 1208.74,
+    "title": "Le temps est ton ami",
+    "hook": "",
+    "duration": 44.6,
+    "mode": "track",
+    "face_coverage": 0.92,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 1387.94,
+    "end": 1451.72,
+    "title": "Les gens s en foutent de l humour",
+    "hook": "",
+    "duration": 63.8,
+    "mode": "track",
+    "face_coverage": 0.67,
+    "file": "clip_3.mp4"
+  },
+  {
+    "id": 4,
+    "start": 2876.29,
+    "end": 2918.61,
+    "title": "8 mois pour une blague",
+    "hook": "",
+    "duration": 42.3,
+    "mode": "track",
+    "face_coverage": 0.73,
+    "file": "clip_4.mp4"
+  }
+]
