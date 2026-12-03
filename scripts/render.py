@@ -259,7 +259,17 @@ def main():
 
     for c in clips:
         cid = c.get("id", len(manifest) + 1)
-        s, e = snap(float(c["start"]), float(c["end"]), words)
+        if c.get("probe"):
+            # low-res preview of a range, to look at a stretch with no usable transcript
+            s, e = float(c["start"]), float(c["end"])
+            out = os.path.join(a.out, f"probe_{cid}.mp4")
+            run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s:.3f}", "-i", a.video, "-t", f"{e - s:.3f}",
+                 "-vf", "scale=320:-2,fps=4", "-c:v", "libx264", "-preset", "veryfast", "-crf", "34",
+                 "-ac", "1", "-c:a", "aac", "-b:a", "48k", out])
+            manifest.append({**c, "id": cid, "file": os.path.basename(out)})
+            continue
+        cwords = [] if c.get("nocaps") else words
+        s, e = snap(float(c["start"]), float(c["end"]), cwords)
         dur = e - s
         tmp = os.path.join(a.out, f"_src_{cid}.mp4")
         ass = os.path.join(a.out, f"_cap_{cid}.ass")
@@ -280,7 +290,7 @@ def main():
             mode = "fit"  # already vertical-ish
 
         caption_y = int(H * 0.70) if mode == "track" else int(H * 0.80)
-        write_ass(ass, words, s, e, c.get("hook", ""), caption_y, c.get("theme", "default"))
+        write_ass(ass, cwords, s, e, c.get("hook", ""), caption_y, c.get("theme", "default"))
 
         if mode == "track":
             cw, xs = crop_path(samples, n, fps, vw, vh)
