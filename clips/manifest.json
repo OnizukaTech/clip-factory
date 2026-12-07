@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "start": 1262.21,
+    "end": 1296.19,
+    "title": "iShowSpeed finds out he's as tall as Ronaldo",
+    "hook": "Same height as Ronaldo?!",
+    "mode": "fit",
+    "duration": 34.0,
+    "face_coverage": 0.43,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 1623.69,
+    "end": 1676.96,
+    "title": "iShowSpeed's SIUU scores 9%",
+    "hook": "My SIUU got 9%?!",
+    "mode": "fit",
+    "duration": 53.3,
+    "face_coverage": 0.3,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 1687.44,
+    "end": 1731.67,
+    "title": "iShowSpeed gets a car you can play GTA 6 in",
+    "hook": "GTA 6 in the CAR?!",
+    "mode": "fit",
+    "duration": 44.2,
+    "face_coverage": 0.2,
+    "file": "clip_3.mp4"
+  },
+  {
+    "id": 4,
+    "start": 2285.9,
+    "end": 2336.99,
+    "title": "iShowSpeed vs a kung fu magician",
+    "hook": "Chinese kung fu magic",
+    "mode": "fit",
+    "duration": 51.1,
+    "face_coverage": 0.22,
+    "file": "clip_4.mp4"
+  },
+  {
+    "id": 5,
+    "start": 4442.72,
+    "end": 4493.82,
+    "title": "iShowSpeed learns his opponent is a world champion",
+    "hook": "Wait, he's a WORLD champ?",
+    "mode": "fit",
+    "duration": 51.1,
+    "face_coverage": 0.17,
+    "file": "clip_5.mp4"
+  },
+  {
+    "id": 6,
+    "start": 5972.54,
+    "end": 6019.34,
+    "title": "iShowSpeed signs his first shoe for a kid",
+    "hook": "His first signed shoe",
+    "mode": "fit",
+    "duration": 46.8,
+    "face_coverage": 0.27,
+    "file": "clip_6.mp4"
+  }
+]
