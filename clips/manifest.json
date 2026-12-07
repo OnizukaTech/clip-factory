@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "start": 670.23,
+    "end": 721.27,
+    "title": "Le pere de Damso",
+    "hook": "",
+    "duration": 51.0,
+    "mode": "fit",
+    "face_coverage": 0.95,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 759.41,
+    "end": 792.89,
+    "title": "Du banc a l affiche",
+    "hook": "",
+    "duration": 33.5,
+    "mode": "fit",
+    "face_coverage": 0.95,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 1270.5,
+    "end": 1316.92,
+    "title": "Booba repond en 2 minutes",
+    "hook": "",
+    "duration": 46.4,
+    "mode": "fit",
+    "face_coverage": 0.48,
+    "file": "clip_3.mp4"
+  },
+  {
+    "id": 4,
+    "start": 933.87,
+    "end": 988.05,
+    "title": "La patience de Damso",
+    "hook": "",
+    "duration": 54.2,
+    "mode": "fit",
+    "face_coverage": 0.76,
+    "file": "clip_4.mp4"
+  }
+]
