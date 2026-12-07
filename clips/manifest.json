@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "start": 748.89,
+    "end": 834.95,
+    "title": "Le veggie et le poulet",
+    "hook": "",
+    "duration": 86.1,
+    "mode": "fit",
+    "face_coverage": 0.39,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 134.85,
+    "end": 173.07,
+    "title": "Alibi 10h30",
+    "hook": "",
+    "duration": 38.2,
+    "mode": "fit",
+    "face_coverage": 0.42,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 1057.58,
+    "end": 1083.72,
+    "title": "15K par mois",
+    "hook": "",
+    "duration": 26.1,
+    "mode": "fit",
+    "face_coverage": 0.57,
+    "file": "clip_3.mp4"
+  }
+]
