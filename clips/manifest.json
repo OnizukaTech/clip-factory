@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "start": 2075.49,
+    "end": 2128.28,
+    "title": "iShowSpeed finds the alien in GTA 6",
+    "hook": "We found the ALIEN!",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 52.8,
+    "face_coverage": 0.02,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 1347.53,
+    "end": 1401.89,
+    "title": "iShowSpeed trusts chat and picks the wrong door",
+    "hook": "Chat lied AGAIN",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 54.4,
+    "face_coverage": 0.11,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 2199.45,
+    "end": 2251.87,
+    "title": "iShowSpeed carries the alien out",
+    "hook": "Don't let KSI die!",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 52.4,
+    "face_coverage": 0.08,
+    "file": "clip_3.mp4"
+  },
+  {
+    "id": 4,
+    "start": 2541.5,
+    "end": 2596.89,
+    "title": "iShowSpeed vs the GTA 6 demon",
+    "hook": "The demon is HERE",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 55.4,
+    "face_coverage": 0.12,
+    "file": "clip_4.mp4"
+  },
+  {
+    "id": 5,
+    "start": 3013.93,
+    "end": 3053.82,
+    "title": "iShowSpeed calls the Bigfoot hunter",
+    "hook": "Calling the Bigfoot hunter",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 39.9,
+    "face_coverage": 0.02,
+    "file": "clip_5.mp4"
+  },
+  {
+    "id": 6,
+    "start": 3269.45,
+    "end": 3314.5,
+    "title": "iShowSpeed gets chased by Mr. Mangrove",
+    "hook": "RUN from Mr. Mangrove",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 45.1,
+    "face_coverage": 0.14,
+    "file": "clip_6.mp4"
+  }
+]
