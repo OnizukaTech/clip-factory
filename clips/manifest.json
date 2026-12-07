@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "start": 2195.31,
+    "end": 2246.46,
+    "title": "iShowSpeed and Kai Cenat argue over the dying rule",
+    "hook": "You're CHEATING!",
+    "mode": "track",
+    "theme": "gta",
+    "duration": 51.2,
+    "face_coverage": 0.6,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 2571.85,
+    "end": 2622.47,
+    "title": "Blue screen or death? Speed vs Kai",
+    "hook": "Blue screen... or death?",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 50.6,
+    "face_coverage": 0.47,
+    "file": "clip_2.mp4"
+  },
+  {
+    "id": 3,
+    "start": 6007.01,
+    "end": 6044.14,
+    "title": "iShowSpeed thinks Kai Cenat is done",
+    "hook": "On my life, you lost",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 37.1,
+    "face_coverage": 0.37,
+    "file": "clip_3.mp4"
+  },
+  {
+    "id": 4,
+    "start": 6933.39,
+    "end": 6974.95,
+    "title": "iShowSpeed wins the GTA 6 race vs Kai Cenat",
+    "hook": "Did I WIN?!",
+    "mode": "fit",
+    "theme": "gta",
+    "duration": 41.6,
+    "face_coverage": 0.37,
+    "file": "clip_4.mp4"
+  }
+]
