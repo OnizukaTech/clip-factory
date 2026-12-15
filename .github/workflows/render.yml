@@ -34,7 +34,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q "opencv-python-headless<5" numpy
+          pip install -q -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
           name: source-${{ inputs.job }}
@@ -51,10 +51,9 @@ jobs:
           CLIPS: ${{ inputs.clips }}
         run: |
           printf '%s' "$CLIPS" > work/clips.json
-          python scripts/render.py --video work/source.mp4 --words work/transcript/words.json \
-            --clips work/clips.json --out out --mode "${{ inputs.mode }}"
+          python scripts/cut_raw.py --video work/source.mp4 --clips work/clips.json --out out
           ls -lh out
       - name: Publish clips to job branch
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/publish.sh "job/${{ inputs.job }}" out clips
+        run: bash scripts/publish.sh "job/${{ inputs.job }}" out raw
