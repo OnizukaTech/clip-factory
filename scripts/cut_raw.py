@@ -15,7 +15,7 @@ for c in json.load(open(a.clips)):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s:.3f}", "-i", a.video, "-t", f"{d:.3f}",
                     "-vf", "fps=30,scale=-2:1080", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-ar", "48000", "-b:a", "192k", out], check=True)
-    segs, _ = model.transcribe(out, language="fr", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+    segs, _ = model.transcribe(out, language="fr", word_timestamps=True, beam_size=5, condition_on_previous_text=False, vad_filter=True)
     words = [{"s": round(w.start, 2), "e": round(w.end, 2), "w": w.word.strip()} for g in segs for w in (g.words or [])]
     json.dump(words, open(os.path.join(a.out, f"{c['id']}.json"), "w"), ensure_ascii=False)
     print(c["id"], " ".join(w["w"] for w in words), flush=True)
