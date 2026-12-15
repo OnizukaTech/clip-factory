@@ -1,11 +1,16 @@
 import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from specs import COV,S
+from specs6 import COV6,S6
+from build import autocam
+COV={**COV,**COV6};S={**S,**S6}
 F='/usr/share/fonts/opentype/inter/InterDisplay-Black.otf';G='/usr/share/fonts/opentype/inter/Inter-Medium.otf'
 Y=(255,214,0)
 def cover(k):
     (f,t),tag,L=COV[k]; c=cv2.VideoCapture(f'/home/claude/jobs/{f}.mp4'); c.set(cv2.CAP_PROP_POS_MSEC,t*1000); _,im=c.read()
-    x,y,w,h=S[k]['cam']; im=im[y:y+h,x:x+w]
+    x,y,w,h=map(int,autocam(im) if S[k]['cam']=='auto' else S[k]['cam']); im=im[y:y+h,x:x+w]
+    if S[k]['cam']=='auto': # duo shot: keep both faces, wide band on top
+        H2=int(1080*h/w); a=cv2.resize(im,(1080,H2),interpolation=cv2.INTER_LANCZOS4); can=np.full((1920,1080,3),(12,11,11),np.float32); y0=330; m=np.minimum(np.clip(np.arange(H2)/60,0,1),np.clip((H2-np.arange(H2))/160,0,1))[:,None,None]; can[y0:y0+H2]=a*m+can[y0:y0+H2]*(1-m); return finish(can,tag,L)
     fc=cv2.CascadeClassifier(CAS) if CAS else None
     cx=w/2
     if fc is not None:
@@ -16,6 +21,8 @@ def cover(k):
     if g!=1 : a=cv2.LUT(a,np.uint8([255*(i/255)**(1/g) for i in range(256)]))
     can=np.full((1920,1080,3),(12,11,11),np.float32); m=np.clip((1180-np.arange(1200))/380,0,1)[:,None,None]
     can[:1200]=a*m+can[:1200]*(1-m)
+    return finish(can,tag,L)
+def finish(can,tag,L):
     p=Image.fromarray(cv2.cvtColor(can.astype(np.uint8),cv2.COLOR_BGR2RGB)); d=ImageDraw.Draw(p)
     ft=ImageFont.truetype(F,34); tw=d.textlength(tag,ft); d.rounded_rectangle((56,1090,56+tw+52,1156),33,fill=Y); d.text((82,1123),tag,(15,15,15),ft,anchor='lm')
     sz=128

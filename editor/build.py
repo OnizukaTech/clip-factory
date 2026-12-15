@@ -33,6 +33,12 @@ def align(ws,txt):
 def t2(t): t=max(0,t); return f'{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}'
 def fit(im,cw,ch):
     h,w=im.shape[:2]; return cv2.resize(im,(cw,ch),interpolation=cv2.INTER_CUBIC if cw>w else cv2.INTER_AREA)
+def autocam(f):
+    """facecam docked top-right above a white panel (leboncoin layout, zoom varies)"""
+    r=f[:,1600:1900].astype(np.float32).mean(2); w=(r.mean(1)>244)&(r.std(1)<12)
+    h=next((y for y in range(250,700) if w[y:y+6].all()),385)
+    h=520 if h>450 else 385
+    cw=h*1.6; return (1920-cw,0,cw,h-4)
 def build(spec,out,preview=False,cover=None):
     segs=[];caps=[];t=0.0
     for pi,p in enumerate(spec['parts']):
@@ -111,14 +117,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ff_,ft=p['freeze'] if isinstance(p['freeze'],tuple) else (p['f'],p['freeze']); c2=cv2.VideoCapture(J+ff_+'.mp4'); c2.set(cv2.CAP_PROP_POS_MSEC,ft*1000); _,fr=c2.read()
         cap.set(cv2.CAP_PROP_POS_FRAMES,round(a*FPS))
         z=1.0 if si%2==0 else 1.15
-        cx,cy,cw,chh=p.get('cam',spec['cam']); x,y,w,h=p.get('box',spec['box'])
+        cx,cy,cw,chh=(0,0,480,300) if spec['cam']=='auto' else p.get('cam',spec['cam']); x,y,w,h=p.get('box',spec.get('box',(0,0,10,10)))
         nw,nh=cw/z,chh/z; cx2,cy2=cx+(cw-nw)/2,cy+(chh-nh)*.35
         last=None
         for k in range(n):
             ok,f=cap.read()
             if ok: last=f
             else: f=last
-            camz=1+0.03*k/max(n,1)
+            if 'broll' in p:
+                b0,b1,b2=p['broll']; ts=a+k/FPS
+                if b0<=ts<b1:
+                    bc=caps_v.setdefault('broll',cv2.VideoCapture(J+p['f']+'.mp4')); bc.set(cv2.CAP_PROP_POS_FRAMES,round((b2+ts-b0)*FPS)); ok2,fb=bc.read()
+                    if ok2: f=fb
+            if (p.get('cam') or spec['cam'])=='auto':
+                cx,cy,cw,chh=autocam(f); za=1+(z-1)*.4; nw,nh=cw/za,chh/za; cx2,cy2=cx+(cw-nw)/2,cy+(chh-nh)*.35
             M=np.float32([[W/nw,0,-cx2*W/nw],[0,CAMH/nh,-cy2*CAMH/nh]])
             can=np.zeros((H,W,3),np.uint8)
             can[:CAMH]=cv2.warpAffine(f,M,(W,CAMH),flags=cv2.INTER_CUBIC)
@@ -129,6 +141,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if pw>x: src=src.copy(); src[:ph,x:pw]=src[:ph,pw:2*pw-x][:,::-1].copy()
             co=src[y:y+h,x:x+w]; AH=H-CAMH-BAND; hh=min(AH,round(h*W/w))
             co=fit(co,W,hh)
+            if 'still' in p: co,hh=p['still'],AH
             if hh<AH:
                 bg=cv2.resize(cv2.GaussianBlur(cv2.resize(co,(54,56)),(0,0),5),(W,AH),interpolation=cv2.INTER_LINEAR)
                 can[-AH:]=cv2.convertScaleAbs(bg,alpha=.45); can[-AH:-AH+hh]=co
