@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "start": 3124.03,
+    "end": 3178.86,
+    "title": "Pas de camera",
+    "hook": "",
+    "duration": 54.8,
+    "mode": "fit",
+    "face_coverage": 0.14,
+    "file": "clip_1.mp4"
+  },
+  {
+    "id": 2,
+    "start": 2052.39,
+    "end": 2080.58,
+    "title": "Crevasse",
+    "hook": "",
+    "duration": 28.2,
+    "mode": "fit",
+    "face_coverage": 0.19,
+    "file": "clip_2.mp4"
+  }
+]
