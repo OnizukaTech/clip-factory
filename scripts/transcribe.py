@@ -11,6 +11,12 @@ import json
 import os
 
 from faster_whisper import WhisperModel
+def _pcm(path):
+    import subprocess, numpy as np
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
 
 
 def ts(t: float) -> str:
@@ -30,7 +36,7 @@ def main():
 
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
     segments, info = model.transcribe(
-        a.video,
+        _pcm(a.video),
         language=a.language or None,
         word_timestamps=True,
         vad_filter=True,
